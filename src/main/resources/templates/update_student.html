@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0" crossorigin="anonymous">
+</head>
+<body>
+<div class="container my-4">
+    <h1>Student Management System</h1>
+    <hr>
+    <h2>Update Student</h2>
+    <form th:action="@{/saveStudent}" th:object="${student}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <input type="text" th:field="*{studentName}" placeholder="Student Name" class="form-control mb-4 col-4">
+        <input type="email" th:field="*{email}" placeholder="Student Email" class="form-control mb-4 col-4">
+        <div class="mb-4 col-lg-5">
+            <label for="courses" class="form-label">Courses</label>
+            <select id="courses" class="form-select" th:field="*{courses}" multiple size="6">
+                <option th:each="course : ${listCourses}"
+                        th:value="${course.id}"
+                        th:text="|${course.courseDepartment} ${course.courseNumber} - ${course.courseName}|"></option>
+            </select>
+            <div class="form-text">Hold Ctrl (Windows) or Command (macOS) to select multiple courses.</div>
+        </div>
+        <button type="submit" class="btn btn-info col-2">Update Student</button>
+        <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
